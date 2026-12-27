@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>لمة — شات الأصحاب</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ============ شاشة الدخول ============ -->
+<section class="auth" id="auth">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="logo">ل</span>
+      <div>
+        <h1>لمة</h1>
+        <p>شات خاص بينك وبين أصحابك</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab is-on" data-tab="login" type="button">دخول</button>
+      <button class="tab" data-tab="signup" type="button">حساب جديد</button>
+    </div>
+
+    <form id="form-login" class="pane is-on" autocomplete="on">
+      <label>رقم الموبايل<input id="li-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></label>
+      <label>كلمة السر<input id="li-pass" type="password" placeholder="••••••" required></label>
+      <button class="btn primary" type="submit">دخول</button>
+    </form>
+
+    <form id="form-signup" class="pane" autocomplete="on">
+      <label>اسمك<input id="su-name" type="text" placeholder="اكتب اسمك" required></label>
+      <label>رقم الموبايل<input id="su-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></label>
+      <label>كود الدعوة<input id="su-code" type="text" placeholder="مثال: 7K2M9Q" style="text-transform:uppercase" required></label>
+      <label>كلمة السر<input id="su-pass" type="password" placeholder="6 حروف على الأقل" required></label>
+      <button class="btn primary" type="submit">إنشاء الحساب</button>
+    </form>
+
+    <p class="msg" id="auth-msg"></p>
+    <p class="foot">الدخول بكود دعوة بس — عشان محدش غريب يدخل.</p>
+  </div>
+</section>
+
+<!-- ============ الشات ============ -->
+<section class="app" id="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <header class="side-head">
+      <span class="avatar me-av" id="me-av">؟</span>
+      <div class="side-id">
+        <b id="me-name">—</b>
+        <small id="me-phone"></small>
+      </div>
+      <div class="side-actions">
+        <button class="ic" id="btn-new" title="محادثة جديدة" type="button">＋</button>
+        <button class="ic" id="btn-out" title="خروج" type="button">⏻</button>
+      </div>
+    </header>
+    <div class="threads" id="threads"></div>
+  </aside>
+
+  <main class="chat" id="chat">
+    <header class="chat-head" id="chat-head">
+      <button class="ic back" id="btn-back" type="button">›</button>
+      <span class="avatar" id="chat-av">—</span>
+      <div class="chat-id">
+        <b id="chat-name">اختار محادثة</b>
+        <small id="chat-sub">ابدأ كلام مع أصحابك</small>
+      </div>
+    </header>
+    <div class="msgs" id="msgs"></div>
+    <form class="composer" id="composer" hidden>
+      <textarea id="input" rows="1" placeholder="اكتب رسالة…" autocomplete="off"></textarea>
+      <button class="send" type="submit" title="إرسال" type="button">➤</button>
+    </form>
+    <div class="empty" id="empty">اختار محادثة من اليمين، أو اضغط ＋ وابدأ واحدة جديدة</div>
+  </main>
+</section>
+
+<!-- ============ محادثة جديدة ============ -->
+<div class="sheet" id="sheet-new" hidden>
+  <div class="sheet-card">
+    <header><b>محادثة جديدة</b><button class="ic" data-close type="button">✕</button></header>
+    <div class="sheet-body">
+      <input class="search" id="new-search" placeholder="دوّر على صاحبك بالاسم…">
+      <div class="users" id="new-users"></div>
+      <div class="group-box">
+        <b>أو اعمل جروب</b>
+        <input id="group-name" placeholder="اسم الجروب">
+        <div class="users picks" id="group-picks"></div>
+        <button class="btn primary" id="btn-make-group" type="button">اعمل الجروب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ الإدارة ============ -->
+<div class="sheet" id="sheet-admin" hidden>
+  <div class="sheet-card wide">
+    <header><b>لوحة الإدارة</b><button class="ic" data-close type="button">✕</button></header>
+    <div class="sheet-body">
+
+      <div id="admin-code-box" hidden>
+        <label>كود الأدمن<input id="admin-code" type="password" placeholder="••••••••" autocomplete="off"></label>
+        <button class="btn primary" id="btn-admin-enter" type="button" style="margin-top:10px">دخول</button>
+        <p class="msg" id="admin-code-msg"></p>
+      </div>
+
+      <div id="admin-main" hidden>
+        <div class="tabs small">
+          <button class="tab is-on" data-atab="users" type="button">الأعضاء</button>
+          <button class="tab" data-atab="groups" type="button">الجروبات</button>
+          <button class="tab" data-atab="invites" type="button">الأكواد</button>
+          <button class="tab" data-atab="settings" type="button">إعدادات</button>
+        </div>
+
+        <div class="apane is-on" id="apane-users"><div class="table" id="admin-users"></div></div>
+
+        <div class="apane" id="apane-groups">
+          <div id="admin-groups-wrap"><div class="table" id="admin-groups"></div></div>
+          <div id="admin-thread-wrap" hidden>
+            <button class="btn ghost" id="btn-back-groups" type="button" style="margin-bottom:10px">‹ رجوع</button>
+            <div class="table" id="admin-thread-msgs"></div>
+          </div>
+        </div>
+
+        <div class="apane" id="apane-invites">
+          <div class="invite-bar">
+            <button class="btn primary" id="btn-gen" type="button">اعمل 5 أكواد</button>
+            <span class="msg" id="inv-msg"></span>
+          </div>
+          <div class="table" id="admin-invites"></div>
+        </div>
+
+        <div class="apane" id="apane-settings">
+          <div class="table" id="admin-stats"></div>
+          <div class="group-box" style="margin-top:14px">
+            <b>تغيير كود الأدمن</b>
+            <input id="code-old" type="password" placeholder="الكود الحالي">
+            <input id="code-new" type="password" placeholder="الكود الجديد (8 حروف/أرقام)">
+            <button class="btn primary" id="btn-change-code" type="button">احفظ</button>
+            <p class="msg" id="code-msg"></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
