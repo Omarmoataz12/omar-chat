@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
+<title>تطبيق لمة للأندرويد</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#080b11;--panel:#10151f;--line:#1f2735;--txt:#e9eef7;--mut:#8b97ac;--acc:#2ee6a8}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:22px;
+    background:radial-gradient(900px 600px at 100% 0%,rgba(46,230,168,.10),transparent 60%),var(--bg);
+    color:var(--txt);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+  .card{width:min(430px,100%);background:linear-gradient(180deg,#151c29,#10151f);border:1px solid var(--line);
+    border-radius:24px;padding:26px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .logo{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--acc),#0f9c73);color:#04211a;font-size:38px;font-weight:700}
+  h1{margin:0 0 6px;font-size:22px}
+  p{margin:0 0 16px;color:var(--mut);font-size:14px;line-height:1.7}
+  .btn{display:block;text-decoration:none;background:linear-gradient(145deg,var(--acc),#14a878);color:#04211a;
+    font-weight:700;padding:14px;border-radius:14px;font-size:16px}
+  ol{text-align:right;color:var(--mut);font-size:13.5px;line-height:2;padding-inline-start:20px;margin:18px 0 0}
+  .web{display:inline-block;margin-top:16px;color:var(--acc);text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">ل</div>
+    <h1>تطبيق لمة للأندرويد</h1>
+    <p>نفس حسابك ونفس الرسايل اللي على الموقع — أي حاجة تبعتها من الموبايل تظهر على الويب والعكس.</p>
+    <a class="btn" href="lamma.apk" download>نزّل التطبيق (APK)</a>
+    <ol>
+      <li>افتح الملف اللي نزّلته.</li>
+      <li>لو الموبايل سأل، اسمح بـ«تثبيت من مصدر غير معروف».</li>
+      <li>افتح التطبيق وسجّل بنفس رقمك وكلمة السر.</li>
+    </ol>
+    <a class="web" href="./">أو افتح النسخة الويب</a>
+  </div>
+</body>
+</html>
