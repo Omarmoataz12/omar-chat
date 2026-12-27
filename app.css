@@ -107,13 +107,13 @@ input:focus,textarea:focus{border-color:var(--acc-d);box-shadow:0 0 0 3px rgba(4
 .msgs{flex:1;overflow-y:auto;padding:18px 18px 8px;display:flex;flex-direction:column;gap:8px}
 .day{align-self:center;font-size:11.5px;color:var(--mut);background:#0e131c;border:1px solid var(--line);padding:4px 12px;border-radius:999px;margin:6px 0}
 .row{display:flex;gap:8px;max-width:78%}
-.row.me{align-self:flex-start;flex-direction:row-reverse}
-.row.other{align-self:flex-end;flex-direction:row-reverse}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.row.other{align-self:flex-start;flex-direction:row-reverse}
 .bub{
   background:var(--bub);border:1px solid var(--line);border-radius:16px;border-start-end-radius:5px;
   padding:9px 12px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
 }
-.row.me .bub{background:linear-gradient(145deg,#1f6f57,#185445);border-color:#227a5f;border-radius:16px;border-start-start-radius:5px}
+.row.me .bub{background:linear-gradient(145deg,#1f6f57,#185445);border-color:#227a5f;border-radius:16px;border-start-end-radius:5px}
 .bub .who{display:block;font-size:11.5px;color:var(--acc);font-weight:600;margin-bottom:2px}
 .meta{font-size:10.5px;color:#7d8aa0;margin-top:3px;display:flex;gap:5px;justify-content:flex-end;align-items:center}
 .tick{color:#5b6a80}
