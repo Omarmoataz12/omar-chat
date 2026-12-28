@@ -83,7 +83,14 @@
     if (!okCode) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg('الكود غلط أو مستعمل'); }
 
     const { error: e2 } = await sb.auth.signUp({ email: emailFor(phone), password: pass });
-    if (e2) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg(e2.message); }
+    if (e2) {
+      if (/already|registered|exists/i.test(e2.message || '')) {
+        const { error: e2b } = await sb.auth.signInWithPassword({ email: emailFor(phone), password: pass });
+        if (e2b) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg('الرقم ده متسجل قبل كده — جرّب «دخول» بنفس كلمة السر'); }
+      } else {
+        btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg(e2.message);
+      }
+    }
 
     const { error: e3 } = await sb.rpc('chat_register', { p_name: name, p_phone: phone, p_code: code });
     btn.disabled = false; btn.textContent = 'إنشاء الحساب';
