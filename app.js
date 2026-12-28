@@ -189,6 +189,7 @@
     $('chat-name').textContent = title;
     $('chat-av').className = 'avatar' + (t.kind === 'group' ? ' grp' : '');
     $('chat-av').textContent = t.kind === 'group' ? '👥' : initials(title);
+    $('btn-add-member').hidden = t.kind !== 'group';
     const sub = $('chat-sub');
     sub.className = '';
     if (t.kind === 'group') {
@@ -400,6 +401,28 @@
       picks.appendChild(row);
     });
   }
+
+  $('btn-add-member').addEventListener('click', () => {
+    const t = state.threads.find((x) => x.thread_id === state.threadId);
+    if (!t) return;
+    const have = new Set((t.members || []).map((m) => m.id));
+    const box = $('add-users'); box.innerHTML = '';
+    const list = state.profiles.filter((p) => !have.has(p.id));
+    if (!list.length) box.appendChild(el('div', 't-last', 'كل المسجلين موجودين في الجروب بالفعل'));
+    list.forEach((p) => {
+      const row = el('div', 'user');
+      row.appendChild(el('span', 'avatar', esc(initials(p.name))));
+      const info = el('div'); info.appendChild(el('b', null, esc(p.name))); info.appendChild(el('small', null, esc(p.phone)));
+      row.appendChild(info);
+      row.addEventListener('click', async () => {
+        const { error } = await sb.rpc('chat_add_member', { p_thread: state.threadId, p_user: p.id });
+        if (error) return toast(error.message);
+        closeSheets(); await loadThreads(); toast('اتضاف ' + p.name);
+      });
+      box.appendChild(row);
+    });
+    openSheet('sheet-add');
+  });
 
   $('btn-make-group').addEventListener('click', async () => {
     const name = $('group-name').value.trim();
