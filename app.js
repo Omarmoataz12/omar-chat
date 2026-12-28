@@ -109,7 +109,8 @@
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return showAuth();
 
-    const { data: prof } = await sb.from('chat_profiles').select('*').eq('id', session.user.id).maybeSingle();
+    const { data: prof, error: profErr } = await sb.from('chat_profiles').select('*').eq('id', session.user.id).maybeSingle();
+    if (profErr) { await sb.auth.signOut(); return showAuth(); }
     if (!prof) {
       showAuth();
       document.querySelectorAll('.tab[data-tab]').forEach((x) => x.classList.toggle('is-on', x.dataset.tab === 'signup'));
