@@ -74,6 +74,7 @@
         <b id="chat-name">اختار محادثة</b>
         <small id="chat-sub">ابدأ كلام مع أصحابك</small>
       </div>
+      <button class="ic" id="btn-add-member" title="ضيف حد للجروب" type="button" hidden>+</button>
     </header>
     <div class="msgs" id="msgs"></div>
     <form class="composer" id="composer" hidden>
@@ -152,6 +153,13 @@
       </div>
 
     </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet-add" hidden>
+  <div class="sheet-card">
+    <header><b>ضيف حد للجروب</b><button class="ic" data-close type="button">✕</button></header>
+    <div class="sheet-body"><div class="users" id="add-users"></div></div>
   </div>
 </div>
 
