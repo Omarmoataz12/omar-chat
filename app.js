@@ -66,6 +66,19 @@
     await boot();
   });
 
+  async function ensureSession(phone, pass) {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) return { ok: true };
+    const { error } = await sb.auth.signUp({ email: emailFor(phone), password: pass });
+    if (!error) return { ok: true };
+    if (/already|registered|exists/i.test(error.message || '')) {
+      const { error: e2 } = await sb.auth.signInWithPassword({ email: emailFor(phone), password: pass });
+      if (!e2) return { ok: true };
+      return { ok: false, msg: 'الرقم ده متسجل قبل كده — جرّب «دخول» بنفس كلمة السر' };
+    }
+    return { ok: false, msg: error.message };
+  }
+
   $('form-signup').addEventListener('submit', async (e) => {
     e.preventDefault(); authMsg('');
     const name = $('su-name').value.trim();
@@ -82,15 +95,8 @@
     if (e1) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg(e1.message); }
     if (!okCode) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg('الكود غلط أو مستعمل'); }
 
-    const { error: e2 } = await sb.auth.signUp({ email: emailFor(phone), password: pass });
-    if (e2) {
-      if (/already|registered|exists/i.test(e2.message || '')) {
-        const { error: e2b } = await sb.auth.signInWithPassword({ email: emailFor(phone), password: pass });
-        if (e2b) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg('الرقم ده متسجل قبل كده — جرّب «دخول» بنفس كلمة السر'); }
-      } else {
-        btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg(e2.message);
-      }
-    }
+    const ses = await ensureSession(phone, pass);
+    if (!ses.ok) { btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return authMsg(ses.msg); }
 
     const { error: e3 } = await sb.rpc('chat_register', { p_name: name, p_phone: phone, p_code: code });
     btn.disabled = false; btn.textContent = 'إنشاء الحساب';
@@ -104,7 +110,13 @@
     if (!session) return showAuth();
 
     const { data: prof } = await sb.from('chat_profiles').select('*').eq('id', session.user.id).maybeSingle();
-    if (!prof) { await sb.auth.signOut(); return showAuth(); }
+    if (!prof) {
+      showAuth();
+      document.querySelectorAll('.tab[data-tab]').forEach((x) => x.classList.toggle('is-on', x.dataset.tab === 'signup'));
+      document.querySelectorAll('.pane').forEach((x) => x.classList.toggle('is-on', x.id === 'form-signup'));
+      authMsg('فاضل تكمل تسجيلك: اكتب اسمك ورقمك والكود', true);
+      return;
+    }
     state.me = prof;
 
     $('auth').hidden = true; $('app').hidden = false;
@@ -584,6 +596,7 @@
   });
 
   $('btn-out').addEventListener('click', async () => {
+    if (!confirm('تخرج من الحساب؟')) return;
     await sb.auth.signOut();
     location.reload();
   });
@@ -595,5 +608,10 @@
   window.addEventListener('focus', () => { if (state.threadId) markRead(); });
 
   // start
-  sb.auth.getSession().then(({ data }) => { if (data.session) boot(); else showAuth(); });
+  if (!window.supabase) {
+    authMsg('الصفحة محتاجة نت عشان تحمّل — اضغط تحديث.');
+  } else {
+    sb.auth.onAuthStateChange((evt) => { if (evt === 'SIGNED_OUT') showAuth(); });
+    sb.auth.getSession().then(({ data }) => { if (data.session) boot(); else showAuth(); });
+  }
 })();
