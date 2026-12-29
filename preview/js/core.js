@@ -317,6 +317,7 @@
     LM.ui && LM.ui.renderMine();
     subscribe();
     startPresence();
+    LM.calls && LM.calls.init && LM.calls.init();
     startCatchUp();
     api.touch();
     setInterval(api.touch, 60000);

@@ -200,7 +200,7 @@
   }
 
   C.init = function () {
-    if (C.chan) return;
+    if (C.chan || !LM.state.me) return;
     C.chan = LM.sb.channel('lamma-calls')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_signals', filter: 'to_uid=eq.' + LM.state.me.id },
         (p) => { try { handleSignal(p.new); } catch (e) { console.warn(e); } })
