@@ -283,10 +283,12 @@
 
   async function getUserMedia(kind) {
     try {
-      return await navigator.mediaDevices.getUserMedia({
+      const gum = navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
         video: kind === 'video' ? { facingMode: 'user', width: { ideal: 1280 } } : false
       });
+      const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 12000));
+      return await Promise.race([gum, timeout]);
     } catch (e) {
       LM.toast(kind === 'video' ? 'محتاج إذن الكاميرا والمايك' : 'محتاج إذن المايك');
       return null;

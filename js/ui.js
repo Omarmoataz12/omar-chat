@@ -69,7 +69,7 @@
     else if (t.last_kind === 'call') txt = '📞 مكالمة';
     else txt = t.last_body || '';
     const senderName = t.last_sender ? (LM.profile(t.last_sender).name || '') : '';
-    const prefix = mine ? 'أنت: ' : (t.kind === 'group' && senderName ? senderName + ': ' : '');
+    const prefix = mine ? 'أنت: \u200E' : (t.kind === 'group' && senderName ? senderName + ': \u200E' : '');
     return prefix + txt;
   }
 
