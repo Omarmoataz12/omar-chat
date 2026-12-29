@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0e14">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0b141a">
 <title>لمة — شات الأصحاب</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,15 +14,56 @@
 </head>
 <body>
 
-<!-- ============ شاشة الدخول ============ -->
-<section class="auth" id="auth">
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-chats" viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.5 3 11c0 2.2 1 4.2 2.7 5.6-.2 1.2-.8 2.3-1.6 3.2 1.7 0 3.2-.6 4.4-1.5 1.1.4 2.3.7 3.5.7 5.1 0 9-3.5 9-8s-3.9-8-9-8Z"/></symbol>
+  <symbol id="i-status" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3Z"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-calls" viewBox="0 0 24 24"><path d="M6.6 3.5c.6-.6 1.6-.5 2 .3l1.3 2.6c.3.6.1 1.3-.4 1.7l-1 .8c-.4.3-.5.9-.2 1.3.9 1.4 2.1 2.6 3.5 3.5.4.3 1 .2 1.3-.2l.8-1c.4-.5 1.1-.7 1.7-.4l2.6 1.3c.8.4.9 1.4.3 2l-1.2 1.2c-.9.9-2.2 1.2-3.4.7C10.3 15.4 8.6 13.7 7 10.1c-.5-1.2-.2-2.5.7-3.4l-1.1-3.2Z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.7-1.2-1.8-3.1-2 .8a7.6 7.6 0 0 0-2.6-1.5L14.4 3h-3.6l-.3 2.5A7.6 7.6 0 0 0 7.9 7l-2-.8-1.8 3.1 1.7 1.2a7.6 7.6 0 0 0 0 3l-1.7 1.2 1.8 3.1 2-.8a7.6 7.6 0 0 0 2.6 1.5l.3 2.5h3.6l.3-2.5a7.6 7.6 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.2Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-5-5-3 3v-5L4 12Z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-attach" viewBox="0 0 24 24"><path d="M20 11.5 12 19.5a4.5 4.5 0 0 1-6.4-6.4l8-8a3 3 0 0 1 4.3 4.3l-8 8a1.5 1.5 0 0 1-2.2-2.2l7.3-7.3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-emoji" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/></symbol>
+  <symbol id="i-sticker" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7l-7 7H6a2 2 0 0 1-2-2V6Z"/><path d="M13 20v-5a2 2 0 0 1 2-2h5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5c.6-.6 1.6-.5 2 .3l1.3 2.6c.3.6.1 1.3-.4 1.7l-1 .8c-.4.3-.5.9-.2 1.3.9 1.4 2.1 2.6 3.5 3.5.4.3 1 .2 1.3-.2l.8-1c.4-.5 1.1-.7 1.7-.4l2.6 1.3c.8.4.9 1.4.3 2l-1.2 1.2c-.9.9-2.2 1.2-3.4.7C10.3 15.4 8.6 13.7 7 10.1c-.5-1.2-.2-2.5.7-3.4l-1.1-3.2Z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 11 6-3.5v9L15 13"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18.5" r="1.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-checks" viewBox="0 0 24 24"><path d="m2 12.5 4 4L14 8"/><path d="m9.5 15.5 1 1L21 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Z"/><path d="m17 9 4 6M21 9l-4 6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="4.5" width="4" height="15"/><rect x="13" y="4.5" width="4" height="15"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 8l-4 4 4 4M6 12h9"/></symbol>
+  <symbol id="i-cam-flip" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z"/><path d="M9 13a3 3 0 0 1 5-2M15 13a3 3 0 0 1-5 2"/></symbol>
+  <symbol id="i-spk" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 19 5-5 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6.5a3 3 0 0 1 0 5.5M17 19a5.5 5.5 0 0 0-1.5-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-logout2" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h5M4 6v12a2 2 0 0 0 2 2h5"/><path d="M15 8l4 4-4 4M19 12H9"/></symbol>
+</svg>
+
+<!-- شاشة البداية -->
+<div id="boot" class="boot"><span class="brand-logo">ل</span><b>لمة</b></div>
+
+<!-- ===== الدخول ===== -->
+<section class="auth" id="auth" hidden>
   <div class="auth-card">
     <div class="brand">
-      <span class="logo">ل</span>
-      <div>
-        <h1>لمة</h1>
-        <p>شات خاص بينك وبين أصحابك</p>
-      </div>
+      <span class="brand-logo">ل</span>
+      <div><h1>لمة</h1><p>شات خاص بينك وبين أصحابك</p></div>
     </div>
 
     <div class="tabs">
@@ -39,7 +80,7 @@
     <form id="form-signup" class="pane" autocomplete="on">
       <label>اسمك<input id="su-name" type="text" placeholder="اكتب اسمك" required></label>
       <label>رقم الموبايل<input id="su-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></label>
-      <label>كود الدعوة<input id="su-code" type="text" placeholder="مثال: 7K2M9Q" style="text-transform:uppercase" required></label>
+      <label>كود الدعوة<input id="su-code" type="text" placeholder="مثال: 7K2M9Q" autocapitalize="characters" style="text-transform:uppercase" required></label>
       <label>كلمة السر<input id="su-pass" type="password" placeholder="6 حروف على الأقل" required></label>
       <button class="btn primary" type="submit">إنشاء الحساب</button>
     </form>
@@ -49,124 +90,123 @@
   </div>
 </section>
 
-<!-- ============ الشات ============ -->
-<section class="app" id="app" hidden>
-  <aside class="sidebar" id="sidebar">
-    <header class="side-head">
-      <span class="avatar me-av" id="me-av">؟</span>
-      <div class="side-id">
-        <b id="me-name">—</b>
-        <small id="me-phone"></small>
+<!-- ===== التطبيق ===== -->
+<div class="app" id="app" hidden>
+  <aside class="list-pane" id="list-pane">
+    <header class="lp-head">
+      <div class="lp-title">
+        <b id="lp-brand">لمة</b>
+        <small id="lp-sub">شات الأصحاب</small>
       </div>
-      <div class="side-actions">
-        <button class="ic" id="btn-new" title="محادثة جديدة" type="button">＋</button>
-        <button class="ic" id="btn-out" title="خروج" type="button">⏻</button>
+      <div class="lp-actions">
+        <button class="ic" id="btn-search" type="button" title="بحث"><svg><use href="#i-search"/></svg></button>
+        <button class="ic" id="btn-menu" type="button" title="القائمة"><svg><use href="#i-more"/></svg></button>
       </div>
     </header>
-    <div class="threads" id="threads"></div>
+
+    <div class="lp-search" id="lp-search" hidden>
+      <svg class="s-ic"><use href="#i-search"/></svg>
+      <input id="q" placeholder="دوّر على محادثة أو حد…" autocomplete="off">
+      <button class="ic sm" id="q-clear" type="button"><svg><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="lp-body">
+      <div class="pane-list" id="pane-chats">
+        <button class="archived-row" id="archived-row" type="button" hidden>
+          <svg><use href="#i-archive"/></svg><span>المؤرشفة</span><b id="archived-count">0</b>
+        </button>
+        <div id="threads" class="threads"></div>
+      </div>
+
+      <div class="pane-list" id="pane-status" hidden>
+        <div class="status-top">
+          <button class="status-mine" id="status-add" type="button">
+            <span class="st-add">＋</span><b>حالتي</b><small>اعمل حالة</small>
+          </button>
+        </div>
+        <div class="sec-label">التحديثات</div>
+        <div id="status-list" class="status-list"></div>
+      </div>
+
+      <div class="pane-list" id="pane-calls" hidden>
+        <div id="calls-list" class="calls-list"></div>
+      </div>
+
+      <div class="pane-list" id="pane-settings" hidden></div>
+    </div>
+
+    <button class="fab" id="fab" type="button" title="محادثة جديدة"><svg><use href="#i-plus"/></svg></button>
+
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-btn is-on" data-pane="chats" type="button"><svg><use href="#i-chats"/></svg><span>المحادثات</span><b class="nav-badge" id="nav-unread" hidden></b></button>
+      <button class="nav-btn" data-pane="status" type="button"><svg><use href="#i-status"/></svg><span>الحالات</span><b class="nav-dot" id="nav-status-dot" hidden></b></button>
+      <button class="nav-btn" data-pane="calls" type="button"><svg><use href="#i-calls"/></svg><span>المكالمات</span></button>
+      <button class="nav-btn" data-pane="settings" type="button"><svg><use href="#i-settings"/></svg><span>الإعدادات</span></button>
+    </nav>
   </aside>
 
-  <main class="chat" id="chat">
+  <main class="chat-pane" id="chat-pane">
     <header class="chat-head" id="chat-head">
-      <button class="ic back" id="btn-back" type="button">›</button>
-      <span class="avatar" id="chat-av">—</span>
-      <div class="chat-id">
-        <b id="chat-name">اختار محادثة</b>
-        <small id="chat-sub">ابدأ كلام مع أصحابك</small>
+      <button class="ic back" id="btn-back" type="button"><svg><use href="#i-back"/></svg></button>
+      <button class="ch-id" id="ch-id" type="button">
+        <span class="avatar" id="chat-av"></span>
+        <span class="ch-txt"><b id="chat-name">لمة</b><small id="chat-sub">اختار محادثة</small></span>
+      </button>
+      <div class="ch-actions">
+        <button class="ic" id="btn-call" type="button" title="مكالمة صوت"><svg><use href="#i-phone"/></svg></button>
+        <button class="ic" id="btn-vcall" type="button" title="مكالمة فيديو"><svg><use href="#i-video"/></svg></button>
+        <button class="ic" id="btn-chat-menu" type="button" title="خيارات"><svg><use href="#i-more"/></svg></button>
       </div>
-      <button class="ic" id="btn-add-member" title="ضيف حد للجروب" type="button" hidden>+</button>
     </header>
+
     <div class="msgs" id="msgs"></div>
+
+    <div class="chat-empty" id="chat-empty">
+      <div class="ce-card">
+        <span class="brand-logo big">ل</span>
+        <b>لمة</b>
+        <p>اختار محادثة من القايمة، أو اضغط ＋ وابدأ كلام مع أصحابك.</p>
+        <small><svg><use href="#i-lock"/></svg> رسايلك محفوظة وخصوصية</small>
+      </div>
+    </div>
+
     <form class="composer" id="composer" hidden>
-      <textarea id="input" rows="1" placeholder="اكتب رسالة…" autocomplete="off"></textarea>
-      <button class="send" type="submit" title="إرسال" type="button">➤</button>
+      <button class="ic" id="btn-emoji" type="button" title="إيموجي"><svg><use href="#i-emoji"/></svg></button>
+      <div class="composer-box">
+        <button class="ic sm" id="btn-attach" type="button" title="مرفقات"><svg><use href="#i-attach"/></svg></button>
+        <textarea id="input" rows="1" placeholder="اكتب رسالة…" autocomplete="off"></textarea>
+        <button class="ic sm" id="btn-sticker" type="button" title="ستيكر"><svg><use href="#i-sticker"/></svg></button>
+        <button class="ic sm" id="btn-camera" type="button" title="صورة"><svg><use href="#i-camera"/></svg></button>
+      </div>
+      <button class="send" id="btn-send" type="submit" title="إرسال"><svg><use href="#i-send"/></svg></button>
+      <button class="send mic" id="btn-mic" type="button" title="تسجيل صوتي"><svg><use href="#i-mic"/></svg></button>
     </form>
-    <div class="empty" id="empty">اختار محادثة من اليمين، أو اضغط ＋ وابدأ واحدة جديدة</div>
+
+    <div class="reply-bar" id="reply-bar" hidden>
+      <div class="rb-txt"><b id="rb-name"></b><small id="rb-body"></small></div>
+      <button class="ic sm" id="rb-close" type="button"><svg><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="rec-bar" id="rec-bar" hidden>
+      <span class="rec-dot"></span>
+      <b id="rec-time">0:00</b>
+      <span class="rec-hint">بتسجل… دوس الميك تاني عشان تبعت</span>
+      <button class="ic sm" id="rec-cancel" type="button" title="إلغاء"><svg><use href="#i-trash"/></svg></button>
+    </div>
   </main>
-</section>
-
-<!-- ============ محادثة جديدة ============ -->
-<div class="sheet" id="sheet-new" hidden>
-  <div class="sheet-card">
-    <header><b>محادثة جديدة</b><button class="ic" data-close type="button">✕</button></header>
-    <div class="sheet-body">
-      <input class="search" id="new-search" placeholder="دوّر على صاحبك بالاسم…">
-      <div class="users" id="new-users"></div>
-      <div class="group-box">
-        <b>أو اعمل جروب</b>
-        <input id="group-name" placeholder="اسم الجروب">
-        <div class="users picks" id="group-picks"></div>
-        <button class="btn primary" id="btn-make-group" type="button">اعمل الجروب</button>
-      </div>
-    </div>
-  </div>
 </div>
 
-<!-- ============ الإدارة ============ -->
-<div class="sheet" id="sheet-admin" hidden>
-  <div class="sheet-card wide">
-    <header><b>لوحة الإدارة</b><button class="ic" data-close type="button">✕</button></header>
-    <div class="sheet-body">
-
-      <div id="admin-code-box" hidden>
-        <label>كود الأدمن<input id="admin-code" type="password" placeholder="••••••••" autocomplete="off"></label>
-        <button class="btn primary" id="btn-admin-enter" type="button" style="margin-top:10px">دخول</button>
-        <p class="msg" id="admin-code-msg"></p>
-      </div>
-
-      <div id="admin-main" hidden>
-        <div class="tabs small">
-          <button class="tab is-on" data-atab="users" type="button">الأعضاء</button>
-          <button class="tab" data-atab="groups" type="button">الجروبات</button>
-          <button class="tab" data-atab="invites" type="button">الأكواد</button>
-          <button class="tab" data-atab="settings" type="button">إعدادات</button>
-        </div>
-
-        <div class="apane is-on" id="apane-users"><div class="table" id="admin-users"></div></div>
-
-        <div class="apane" id="apane-groups">
-          <div id="admin-groups-wrap"><div class="table" id="admin-groups"></div></div>
-          <div id="admin-thread-wrap" hidden>
-            <button class="btn ghost" id="btn-back-groups" type="button" style="margin-bottom:10px">‹ رجوع</button>
-            <div class="table" id="admin-thread-msgs"></div>
-          </div>
-        </div>
-
-        <div class="apane" id="apane-invites">
-          <div class="invite-bar">
-            <button class="btn primary" id="btn-gen" type="button">اعمل 5 أكواد</button>
-            <span class="msg" id="inv-msg"></span>
-          </div>
-          <div class="table" id="admin-invites"></div>
-        </div>
-
-        <div class="apane" id="apane-settings">
-          <div class="table" id="admin-stats"></div>
-          <div class="group-box" style="margin-top:14px">
-            <b>تغيير كود الأدمن</b>
-            <input id="code-old" type="password" placeholder="الكود الحالي">
-            <input id="code-new" type="password" placeholder="الكود الجديد (8 حروف/أرقام)">
-            <button class="btn primary" id="btn-change-code" type="button">احفظ</button>
-            <p class="msg" id="code-msg"></p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<div class="sheet" id="sheet-add" hidden>
-  <div class="sheet-card">
-    <header><b>ضيف حد للجروب</b><button class="ic" data-close type="button">✕</button></header>
-    <div class="sheet-body"><div class="users" id="add-users"></div></div>
-  </div>
-</div>
-
+<!-- الطبقات -->
+<div class="overlays" id="overlays"></div>
 <div class="toast" id="toast" hidden></div>
+<input type="file" id="file-image" accept="image/*" hidden>
+<input type="file" id="file-camera" accept="image/*" capture="environment" hidden>
 
 <script src="supabase.js"></script>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="js/core.js"></script>
+<script src="js/media.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ui2.js"></script>
 </body>
 </html>
