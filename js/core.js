@@ -153,7 +153,7 @@
     }
   };
 
-  api.touch = () => sb.rpc('chat_touch').catch(() => {});
+  api.touch = () => Promise.resolve(sb.rpc('chat_touch')).then(() => {}, () => {});
 
   api.openDM = async (otherId) => {
     const { data, error } = await sb.rpc('chat_open_dm', { p_other: otherId });
