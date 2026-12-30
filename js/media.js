@@ -197,7 +197,7 @@
 
   async function sig(callId, to, kind, payload) {
     const { error } = await LM.sb.from('chat_signals').insert({ call_id: callId, from_uid: LM.state.me.id, to_uid: to, kind: kind, payload: payload || null });
-    if (error) { console.warn('signal failed:', kind, error.message || error); LM.toast('المكالمة مش قادرة توصل — جرّب تاني'); }
+    if (error) { console.warn('signal failed:', kind, error.message || error); window.__sigErr = (error.message || '') + '|' + (error.code || ''); LM.toast('المكالمة مش قادرة توصل — جرّب تاني'); }
     return !error;
   }
 
@@ -338,7 +338,9 @@
     C.current = { callId, threadId, kind, role: 'caller', peer: other, pc: null, localStream: st, connected: false, accepted: false };
     showCallUI('calling');
     tone(true);
-    sig(callId, other.id, 'invite', { threadId, kind, from: { id: LM.state.me.id, name: LM.state.me.name, avatar: LM.state.me.avatar } });
+    const sent = await sig(callId, other.id, 'invite', { threadId, kind, from: { id: LM.state.me.id, name: LM.state.me.name, avatar: LM.state.me.avatar } });
+    window.__sig = { ok: sent, callId: callId };
+    if (!sent) { LM.api.callUpdate(callId, 'failed'); C.close('failed'); return; }
     C.ringTimer2 = setTimeout(() => {
       if (C.current && !C.current.connected) {
         LM.api.callUpdate(callId, 'missed');
