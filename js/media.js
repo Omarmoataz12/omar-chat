@@ -372,7 +372,7 @@
       const rv = document.getElementById('call-remote');
       if (rv) { rv.srcObject = cur.remoteStream; rv.play().catch(() => {}); }
     };
-    pc.onicecandidate = (e) => { if (e.candidate) sig(cur.callId, cur.peer.id, 'ice', { c: e.candidate }); };
+    pc.onicecandidate = (e) => { if (!e.candidate) return; window.__ice = (window.__ice || 0) + 1; const c = e.candidate.toJSON ? e.candidate.toJSON() : { candidate: e.candidate.candidate, sdpMid: e.candidate.sdpMid, sdpMLineIndex: e.candidate.sdpMLineIndex }; sig(cur.callId, cur.peer.id, 'ice', { c: c }); };
     pc.onconnectionstatechange = () => {
       if (pc.connectionState === 'connected' && !cur.connected) {
         cur.connected = true; cur.connectedAt = Date.now();
