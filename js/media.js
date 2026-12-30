@@ -195,8 +195,10 @@
 
   const C = LM.calls = { current: null, chan: null, ringTimer: null, ringTimer2: null, tick: null };
 
-  function sig(callId, to, kind, payload) {
-    return LM.sb.from('chat_signals').insert({ call_id: callId, from_uid: LM.state.me.id, to_uid: to, kind: kind, payload: payload || null });
+  async function sig(callId, to, kind, payload) {
+    const { error } = await LM.sb.from('chat_signals').insert({ call_id: callId, from_uid: LM.state.me.id, to_uid: to, kind: kind, payload: payload || null });
+    if (error) { console.warn('signal failed:', kind, error.message || error); LM.toast('المكالمة مش قادرة توصل — جرّب تاني'); }
+    return !error;
   }
 
   C.init = function () {
@@ -207,7 +209,7 @@
       .subscribe();
   };
 
-  function handleSignal(s) {
+  async function handleSignal(s) {
     const cur = C.current;
     const from = s.from_uid;
     if (s.kind === 'invite') return onInvite(s);
@@ -215,15 +217,31 @@
       if (s.kind === 'hangup' || s.kind === 'cancel') return;
       return;
     }
-    if (s.kind === 'accept') { cur.accepted = true; return; }
+    if (s.kind === 'accept') {
+      cur.accepted = true;
+      if (!cur.pc) {
+        makePeer(cur);
+        try {
+          const offer = await cur.pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: cur.kind === 'video' });
+          await cur.pc.setLocalDescription(offer);
+          sig(cur.callId, from, 'offer', { sdp: offer });
+          showCallUI('active');
+        } catch (e) { console.warn('offer', e); LM.toast('المكالمة مش قادرة تبدأ'); C.close('failed'); }
+      }
+      return;
+    }
     if (s.kind === 'decline') { if (cur.role === 'caller') { LM.toast('المكالمة اترفضت'); LM.api.callUpdate(cur.callId, 'declined'); C.close('declined'); } return; }
     if (s.kind === 'cancel') { if (cur.role === 'callee') { LM.toast('المتصل قفل'); C.close('cancelled'); } return; }
     if (s.kind === 'hangup') { LM.toast('المكالمة اتقفلت'); C.close('ended'); return; }
     if (s.kind === 'offer' && cur.pc) {
-      cur.pc.setRemoteDescription(new RTCSessionDescription(s.payload.sdp))
-        .then(() => cur.pc.createAnswer())
-        .then((ans) => cur.pc.setLocalDescription(ans).then(() => sig(cur.callId, from, 'answer', { sdp: ans })))
-        .catch((e) => console.warn('offer', e));
+      try {
+        await cur.pc.setRemoteDescription(new RTCSessionDescription(s.payload.sdp));
+        (cur.pendingIce || []).forEach((c) => cur.pc.addIceCandidate(c).catch(() => {}));
+        cur.pendingIce = [];
+        const ans = await cur.pc.createAnswer();
+        await cur.pc.setLocalDescription(ans);
+        sig(cur.callId, from, 'answer', { sdp: ans });
+      } catch (e) { console.warn('offer handling', e); }
       return;
     }
     if (s.kind === 'answer' && cur.pc) {
@@ -231,6 +249,7 @@
       return;
     }
     if (s.kind === 'ice' && cur.pc) {
+      if (!cur.pc.remoteDescription) { (cur.pendingIce = cur.pendingIce || []).push(s.payload.c); return; }
       try { cur.pc.addIceCandidate(s.payload.c).catch(() => {}); } catch (e) {}
     }
   }
@@ -282,15 +301,24 @@
   LM.hydrateAvatars = hydrateAvatars;
 
   async function getUserMedia(kind) {
+    const withTimeout = (p) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 12000))]);
     try {
-      const gum = navigator.mediaDevices.getUserMedia({
+      return await withTimeout(navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
         video: kind === 'video' ? { facingMode: 'user', width: { ideal: 1280 } } : false
-      });
-      const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 12000));
-      return await Promise.race([gum, timeout]);
+      }));
     } catch (e) {
-      LM.toast(kind === 'video' ? 'محتاج إذن الكاميرا والمايك' : 'محتاج إذن المايك');
+      if (kind === 'video') {
+        try {
+          const st = await withTimeout(navigator.mediaDevices.getUserMedia({ audio: true }));
+          LM.toast('الكاميرا مش متاحة — هتكمل مكالمة صوت');
+          return st;
+        } catch (e2) {
+          LM.toast('محتاج إذن المايك والكاميرا من المتصفح');
+          return null;
+        }
+      }
+      LM.toast('محتاج إذن المايك من المتصفح');
       return null;
     }
   }
